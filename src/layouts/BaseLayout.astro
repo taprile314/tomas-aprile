@@ -1,0 +1,52 @@
+---
+// Shared layout for every page. Usage:
+//   <BaseLayout title="projects" description="...">...</BaseLayout>
+import '../styles/global.css';
+
+interface Props {
+  /** Page title. The site name is appended unless this is the home page. */
+  title?: string;
+  description?: string;
+}
+
+const siteName = 'Tomas Aprile';
+const {
+  title,
+  description = 'Tomas Aprile — software developer. Web development, devops, ai workflows, juggling, music and more.',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={siteName} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">skip to content</a>
+    <main id="main" class="page">
+      <slot />
+    </main>
+  </body>
+</html>
