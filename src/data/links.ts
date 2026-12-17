@@ -1,5 +1,6 @@
 // Links shown under "explore". Edit this list to add, remove or reorder them.
-// `href` can be an internal path ("/projects") or a full URL.
+// `href` can be an internal path ("/projects"; any `base` from astro.config is added
+// automatically) or a full URL ("https://...").
 export interface ExploreLink {
   label: string;
   href: string;

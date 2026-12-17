@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { exploreLinks } from '../data/links';
+import { withBase } from '../utils/url';
 ---
 
 <BaseLayout>
@@ -20,7 +21,7 @@ import { exploreLinks } from '../data/links';
       {
         exploreLinks.map(({ label, href }) => (
           <li>
-            <span class="slash" aria-hidden="true">/</span> <a href={href}>{label}</a>
+            <span class="slash" aria-hidden="true">/</span> <a href={withBase(href)}>{label}</a>
           </li>
         ))
       }
