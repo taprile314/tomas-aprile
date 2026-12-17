@@ -7,6 +7,7 @@ export interface ExploreLink {
 }
 
 export const exploreLinks: ExploreLink[] = [
-  { label: 'url-1', href: '#' }, // TODO: real link
-  { label: 'url-2', href: '#' }, // TODO: real link
+  { label: 'linkedin', href: 'https://www.linkedin.com/in/tomas-aprile/' },
+  { label: 'github', href: 'https://github.com/taprile314' },
+  { label: 'youtube', href: 'https://www.youtube.com/@tomas.apri314' },
 ];
