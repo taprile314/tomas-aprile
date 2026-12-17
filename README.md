@@ -29,11 +29,9 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds with `wit
 
 ## Custom domain
 
-Not set up yet. To add one (e.g. `example.com`):
+The site is served at https://tomasaprile.dev.ar.
 
-1. Create `public/CNAME` containing only the domain: `example.com`.
-2. In `astro.config.mjs`, set `site: 'https://example.com'` and remove `base`.
-3. At the DNS provider:
-   - apex domain: `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and optionally `AAAA` to `2606:50c0:8000::153` … `8003::153`);
-   - subdomain (`www`, etc.): a `CNAME` record to `taprile314.github.io`.
-4. In the repo, Settings → Pages → Custom domain: enter the domain, wait for the DNS check, then enable **Enforce HTTPS**.
+- `public/CNAME` contains `tomasaprile.dev.ar`, and `astro.config.mjs` sets `site` to it (no `base`).
+- DNS: the subdomain is managed at [dev.ar](https://home.dev.ar/dashboard), which allows a single record per subdomain: a `CNAME` to `taprile314.github.io`. dev.ar does not proxy or terminate TLS.
+- GitHub: Settings → Pages → Custom domain is `tomasaprile.dev.ar`; GitHub issues the Let's Encrypt certificate, and **Enforce HTTPS** is on.
+- dev.ar asks to confirm the subdomain by email every 3 months; if it isn't confirmed within 10 days, the subdomain is released.
