@@ -1,16 +1,79 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { exploreLinks } from '../data/links';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <header class="intro">
+    <h1 class="name">Tomas Aprile</h1>
+    <p class="role"><span class="prompt" aria-hidden="true">&gt;</span> software developer</p>
+  </header>
+
+  <p class="bio">
+    hi! i'm tomas. i'm a software developer who enjoys doing things online and offline. i have
+    knowledge in web development, devops, ai workflows, juggling, music and more.
+  </p>
+
+  <nav class="explore" aria-labelledby="explore-title">
+    <h2 id="explore-title" class="explore-title">explore</h2>
+    <ul class="explore-list" role="list">
+      {
+        exploreLinks.map(({ label, href }) => (
+          <li>
+            <span class="slash" aria-hidden="true">/</span> <a href={href}>{label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</BaseLayout>
+
+<style>
+  .name {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 2.875rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .role {
+    margin-top: 0.6rem;
+    padding-left: var(--indent-1);
+    color: var(--muted);
+    font-size: 0.95em;
+  }
+
+  .role .prompt {
+    margin-right: 0.35em;
+  }
+
+  .bio {
+    margin-top: clamp(4rem, 12vh, 7rem);
+    padding-left: var(--indent-2);
+    max-width: calc(34em + var(--indent-2));
+    text-wrap: pretty;
+  }
+
+  .explore {
+    margin-top: clamp(4rem, 12vh, 7rem);
+    padding-left: 0.5rem;
+  }
+
+  .explore-title {
+    font-size: 1em;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .explore-list {
+    margin-top: 0.5rem;
+    padding-left: var(--indent-1);
+    list-style: none;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .explore-list .slash {
+    margin-right: 0.15em;
+  }
+</style>
